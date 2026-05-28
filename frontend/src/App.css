@@ -62,10 +62,9 @@ h1 {
 }
 
 .status {
-  border: 1px solid #e0e0e0;
-  border-left-width: 4px;
   border-radius: 8px;
   padding: 1rem;
+  color: white; /* default text on colored boxes */
 }
 
 .status header {
@@ -78,6 +77,7 @@ h1 {
 .status h2 {
   font-size: 1rem;
   margin: 0;
+  text-decoration: underline;
 }
 
 .status .severity {
@@ -93,13 +93,48 @@ h1 {
 
 .status time {
   font-size: 0.8rem;
-  color: #777;
+  color: inherit;
+  opacity: 0.85;
 }
 
-/* Severity differentiation — escalating neutral → red */
-.status--low      { border-left-color: #6b7280; }
-.status--info     { border-left-color: #3b82f6; }
-.status--medium   { border-left-color: #eab308; }
-.status--warning  { border-left-color: #f97316; }
-.status--high     { border-left-color: #ef4444; }
-.status--critical { border-left-color: #b91c1c; }
+/* Severity — whole box colored */
+.status--info     { background: #2563eb; }                 /* blue */
+.status--low      { background: #16a34a; }                 /* green */
+.status--medium   { background: #facc15; color: #1f2937; } /* yellow, dark text */
+.status--high     { background: #dc2626; }                 /* red */
+.status--warning  { background: #ea580c; }                 /* orange */
+.status--critical { background: #7f1d1d; }                 /* dark red */
+
+/* Critical: attention arrows pointing inward from both sides */
+.status--critical {
+  position: relative;
+}
+
+.status--critical::before,
+.status--critical::after {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #7f1d1d;
+  font-size: 1.25rem;
+  font-weight: bold;
+  letter-spacing: -0.1em;
+  animation: pulse 1s ease-in-out infinite;
+}
+
+.status--critical::before {
+  content: '▶▶▶';
+  right: 100%;
+  margin-right: 0.75rem;
+}
+
+.status--critical::after {
+  content: '◀◀◀';
+  left: 100%;
+  margin-left: 0.75rem;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.4; }
+}
