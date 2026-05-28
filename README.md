@@ -4,10 +4,10 @@ A Status Board where the user can post the status of a task with varying levels 
 # Instructions For Running
 Open up 2 terminals.
 In terminal 1:
-cd backend
-npm install
-npm run dev
-# API now on http://localhost:4000
+ - cd backend
+ - npm install
+ - npm run dev
+ - API now on http://localhost:4000
 
 In terminal 2:
 cd frontend
